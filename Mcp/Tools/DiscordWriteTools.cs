@@ -1948,7 +1948,7 @@ public sealed class DiscordWriteTools
         {
             name = gch.Name,
             topic = asText?.Topic,
-            slowModeSeconds = asText?.SlowModeInterval ?? 0,
+            slowModeSeconds = asText is INewsChannel ? 0 : asText?.SlowModeInterval ?? 0,
             isNsfw = asText?.IsNsfw ?? false,
             categoryId = asNested?.CategoryId?.ToString(),
             position = gch.Position,
