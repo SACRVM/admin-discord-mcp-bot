@@ -227,7 +227,7 @@ public sealed class DiscordReadTools
                 categoryId = (c as INestedChannel)?.CategoryId?.ToString(),
                 topic = (c as ITextChannel)?.Topic,
                 isNsfw = (c as ITextChannel)?.IsNsfw,
-                slowModeSeconds = (c as ITextChannel)?.SlowModeInterval,
+                slowModeSeconds = c is INewsChannel ? null : (c as ITextChannel)?.SlowModeInterval,
             })
             .ToArray();
     }
